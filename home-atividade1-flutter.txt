@@ -68,16 +68,117 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
       drawer: Drawer(
-        child: Container(
-          width: 90,
-          height: 90,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(180),
-            color: Colors.grey,
-          ),
+        child: Column(
+          children: [
+            Container(
+              width: double.infinity,
+              height: 50,
+              color: Colors.purpleAccent,
+              child: Center(
+                child: Text('Drawner Esquerda', style: TextStyle(fontSize: 18)),
+              ),
+            ),
+            Expanded(
+              child: Container(
+                decoration: BoxDecoration(color: Colors.indigoAccent),
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.vertical,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: List.generate(
+                      10,
+                      (_) => Row(
+                        children: [
+                          Container(
+                            width: 70,
+                            height: 70,
+                            margin: EdgeInsets.symmetric(
+                              vertical: 8,
+                              horizontal: 12,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.greenAccent,
+                              borderRadius: BorderRadius.circular(60),
+                            ),
+                          ),
+                          Container(
+                            width: 170,
+                            height: 70,
+                            margin: EdgeInsets.symmetric(
+                              vertical: 8,
+                              horizontal: 12,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.deepOrange,
+                              borderRadius: BorderRadius.circular(180),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
-      endDrawer: Drawer(child: Container()),
+      endDrawer: Drawer(
+       child: Column(
+          children: [
+            Container(
+              width: double.infinity,
+              height: 50,
+              color: Colors.purpleAccent,
+              child: Center(
+                child: Text('Drawner Direita(EndDrawner)', style: TextStyle(fontSize: 18)),
+              ),
+            ),
+            Expanded(
+              child: Container(
+                decoration: BoxDecoration(color: Colors.indigoAccent),
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.vertical,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: List.generate(
+                      10,
+                      (_) => Row(
+                        children: [
+                          Container(
+                            width: 70,
+                            height: 70,
+                            margin: EdgeInsets.symmetric(
+                              vertical: 8,
+                              horizontal: 12,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.greenAccent,
+                              borderRadius: BorderRadius.circular(60),
+                            ),
+                          ),
+                          Container(
+                            width: 170,
+                            height: 70,
+                            margin: EdgeInsets.symmetric(
+                              vertical: 8,
+                              horizontal: 12,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.deepOrange,
+                              borderRadius: BorderRadius.circular(180),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
       bottomNavigationBar: BottomNavigationBar(
         items: [
           BottomNavigationBarItem(icon: Icon(Icons.home_filled), label: 'Home'),
@@ -87,7 +188,6 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      bottomSheet: Container(child: Text("Rodapé"), height: 40),
       floatingActionButton: FloatingActionButton(
         child: Icon(Icons.add),
         onPressed: () {},
